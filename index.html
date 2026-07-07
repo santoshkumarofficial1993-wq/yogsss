@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Yōga — Find Your Inner Balance</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #9caf8b;
+            --sage-light: #d4dfcd;
+            --sage-pale: #edf3e9;
+            --cream: #fcf9f2;
+            --warm-brown: #6b5344;
+            --gold: #c9a87c;
+            --gold-light: #e8d5b5;
+            --dark: #2d2a24;
+            --text: #3d3a33;
+            --white: #ffffff;
+            --shadow: 0 20px 60px rgba(107, 83, 68, 0.10);
+            --shadow-hover: 0 30px 80px rgba(107, 83, 68, 0.18);
+            --radius: 24px;
+            --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: var(--sage);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(156, 175, 139, 0.30);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(156, 175, 139, 0.40);
+            background: #8aa07a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--warm-brown);
+            border: 2px solid var(--warm-brown);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--warm-brown);
+            color: var(--white);
+            box-shadow: 0 16px 40px rgba(107, 83, 68, 0.25);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(201, 168, 124, 0.35);
+        }
+        .btn-gold:hover {
+            background: #b8986a;
+            box-shadow: 0 16px 40px rgba(201, 168, 124, 0.45);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--sage);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: #6b655a;
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            margin-bottom: 56px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+        .section-header.center .section-desc {
+            margin: 0 auto;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(252, 249, 242, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+            padding: 12px 0;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .logo i {
+            color: var(--sage);
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--warm-brown);
+        }
+
+        .nav-cta {
+            background: var(--sage);
+            color: var(--white) !important;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(156, 175, 139, 0.25);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(156, 175, 139, 0.35);
+            background: #8aa07a;
+            color: var(--white) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 140px 0 80px;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -10%;
+            top: -20%;
+            width: 70%;
+            height: 120%;
+            background: radial-gradient(ellipse at 70% 50%, rgba(156, 175, 139, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            line-height: 1.08;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-content h1 em {
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #6b655a;
+            max-width: 480px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-buttons .btn {
+            padding: 16px 40px;
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(156, 175, 139, 0.20);
+        }
+
+        .hero-stats .stat h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-stats .stat p {
+            font-size: 0.85rem;
+            color: #8a8377;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-visual .circle-bg {
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage-pale) 0%, var(--sage-light) 100%);
+            position: absolute;
+            z-index: 0;
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .hero-visual .image-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transform: perspective(800px) rotateY(-4deg) rotateX(2deg);
+            transition: var(--transition);
+        }
+
+        .hero-visual .image-wrapper:hover {
+            transform: perspective(800px) rotateY(0deg) rotateX(0deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hero-visual .image-wrapper img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .floating-badge {
+            position: absolute;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 14px 22px;
+            border-radius: 60px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: floatBadge 4s ease-in-out infinite;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .floating-badge i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .floating-badge.b1 {
+            top: 8%;
+            right: -8%;
+            animation-delay: 0s;
+        }
+
+        .floating-badge.b2 {
+            bottom: 12%;
+            left: -10%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatBadge {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== WAVE DIVIDER ===== */
+        .wave-divider {
+            margin-top: -2px;
+            line-height: 0;
+        }
+
+        .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 80px;
+        }
+
+        /* ===== CLASSES ===== */
+        .classes {
+            padding: 100px 0 120px;
+            background: var(--white);
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .class-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            transition: var(--transition);
+            border: 1px solid rgba(156, 175, 139, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .class-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sage), var(--gold));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .class-card:hover::before {
+            opacity: 1;
+        }
+
+        .class-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .class-card .icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--sage-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--sage);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .class-card:hover .icon {
+            background: var(--sage);
+            color: var(--white);
+            transform: scale(1.05) rotate(-4deg);
+        }
+
+        .class-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .class-card p {
+            color: #6b655a;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .class-card .meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #8a8377;
+            font-weight: 500;
+        }
+
+        .class-card .meta i {
+            color: var(--gold);
+            margin-right: 4px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 120px 0;
+            background: var(--sage-pale);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '✦';
+            position: absolute;
+            right: 5%;
+            top: 10%;
+            font-size: 12rem;
+            color: rgba(156, 175, 139, 0.06);
+            font-family: serif;
+            pointer-events: none;
+        }
+
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-image .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--white);
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+            text-align: center;
+        }
+
+        .about-image .experience-badge strong {
+            display: block;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .about-image .experience-badge span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #6b655a;
+        }
+
+        .about-content .section-title {
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #5a554b;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 24px;
+            margin-top: 28px;
+        }
+
+        .about-features li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .about-features li i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        /* ===== INSTRUCTORS ===== */
+        .instructors {
+            padding: 120px 0;
+            background: var(--cream);
+        }
+
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .instructor-card {
+            text-align: center;
+            transition: var(--transition);
+            padding: 16px;
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(156, 175, 139, 0.08);
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .instructor-card .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 16px;
+            border: 4px solid var(--sage-pale);
+            transition: var(--transition);
+        }
+
+        .instructor-card:hover .avatar {
+            border-color: var(--gold);
+        }
+
+        .instructor-card .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .instructor-card h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .instructor-card .role {
+            font-size: 0.85rem;
+            color: var(--sage);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .instructor-card .bio {
+            font-size: 0.9rem;
+            color: #6b655a;
+            max-width: 200px;
+            margin: 0 auto 14px;
+        }
+
+        .instructor-card .socials {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .instructor-card .socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--sage-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sage);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .instructor-card .socials a:hover {
+            background: var(--sage);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 120px 0;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            left: -20%;
+            bottom: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(156, 175, 139, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .testimonial-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 36px 32px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(156, 175, 139, 0.10);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .testimonial-card .stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #4d4840;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-card .author img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-card .author .name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card .author .title {
+            font-size: 0.8rem;
+            color: #8a8377;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            padding: 100px 0;
+            background: var(--sage-pale);
+            position: relative;
+        }
+
+        .newsletter::after {
+            content: '☯';
+            position: absolute;
+            right: 8%;
+            bottom: 10%;
+            font-size: 10rem;
+            opacity: 0.04;
+            font-family: serif;
+            pointer-events: none;
+        }
+
+        .newsletter-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 64px 56px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-box .content {
+            flex: 1 1 300px;
+        }
+
+        .newsletter-box .content h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .newsletter-box .content p {
+            color: #6b655a;
+        }
+
+        .newsletter-box .form {
+            flex: 1 1 340px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .newsletter-box .form input {
+            flex: 1;
+            padding: 16px 22px;
+            border-radius: 50px;
+            border: 1px solid rgba(156, 175, 139, 0.25);
+            font-size: 0.95rem;
+            background: var(--cream);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .newsletter-box .form input:focus {
+            border-color: var(--sage);
+            box-shadow: 0 0 0 4px rgba(156, 175, 139, 0.12);
+        }
+
+        .newsletter-box .form button {
+            padding: 16px 32px;
+            border-radius: 50px;
+            border: none;
+            background: var(--sage);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .newsletter-box .form button:hover {
+            background: #8aa07a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(156, 175, 139, 0.30);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 64px 0 32px;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        footer .brand h3 {
+            color: var(--white);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        footer .brand h3 span {
+            color: var(--gold);
+            font-weight: 400;
+            font-style: italic;
+        }
+        footer .brand p {
+            max-width: 260px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer ul a {
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        footer ul a:hover {
+            color: var(--white);
+            padding-left: 4px;
+        }
+
+        footer .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        footer .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        footer .social-icons a:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        footer .bottom {
+            text-align: center;
+            padding-top: 32px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual .circle-bg {
+                width: 380px;
+                height: 380px;
+            }
+
+            .floating-badge.b1 {
+                right: 2%;
+            }
+            .floating-badge.b2 {
+                left: 2%;
+            }
+
+            .about .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image .experience-badge {
+                right: 10px;
+                bottom: -10px;
+                padding: 14px 20px;
+            }
+
+            footer .container {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 20px;
+                box-shadow: -8px 0 40px rgba(0, 0, 0, 0.06);
+                transition: var(--transition);
+                align-items: flex-start;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .nav-cta {
+                margin-top: 8px;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .hero-visual .circle-bg {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-visual .image-wrapper {
+                max-width: 300px;
+            }
+
+            .floating-badge {
+                padding: 10px 16px;
+                font-size: 0.75rem;
+            }
+            .floating-badge.b1 {
+                top: 2%;
+                right: 0%;
+            }
+            .floating-badge.b2 {
+                bottom: 6%;
+                left: 0%;
+            }
+
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .classes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-box {
+                padding: 40px 24px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .newsletter-box .form {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .newsletter-box .form button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            footer .container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            footer .brand p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instructors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testimonial-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-spa"></i> Yō<span>ga</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#classes" class="active">Classes</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#instructors">Instructors</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#newsletter" class="nav-cta">Join Now</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-tag">✦ mind · body · spirit</span>
+                <h1>Find Your <em>Inner Balance</em> Through Yoga</h1>
+                <p>
+                    Step onto the mat and discover a practice that nourishes your body,
+                    calms your mind, and awakens your soul.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#classes" class="btn">Explore Classes</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>12+</h3>
+                        <p>Expert Instructors</p>
+                    </div>
+                    <div class="stat">
+                        <h3>30+</h3>
+                        <p>Weekly Classes</p>
+                    </div>
+                    <div class="stat">
+                        <h3>2.5k</h3>
+                        <p>Happy Members</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="circle-bg"></div>
+                <div class="image-wrapper">
+                    <img
+                    src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=800&fit=crop&crop=center&auto=format"
+                    alt="Yoga pose"
+                    loading="lazy"
+                    />
+                </div>
+                <div class="floating-badge b1">
+                    <i class="fas fa-heart"></i> 98% satisfaction
+                </div>
+                <div class="floating-badge b2">
+                    <i class="fas fa-leaf"></i> 200+ classes
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WAVE DIVIDER ===== -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- ===== CLASSES ===== -->
+    <section class="classes" id="classes">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">✦ offerings</span>
+                <h2 class="section-title">Choose Your <em>Flow</em></h2>
+                <p class="section-desc">
+                    From gentle restorative to powerful vinyasa — find the class
+                    that speaks to your body and soul.
+                </p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="icon"><i class="fas fa-sun"></i></div>
+                    <h3>Vinyasa Flow</h3>
+                    <p>Dynamic sequences linking breath with movement. Build strength, flexibility &amp; heat.</p>
+                    <div class="meta">
+                        <span><i class="far fa-clock"></i> 60 min</span>
+                        <span><i class="fas fa-signal"></i> All levels</span>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="icon"><i class="fas fa-moon"></i></div>
+                    <h3>Restorative Yoga</h3>
+                    <p>Deeply relaxing practice with props. Calm the nervous system and melt away stress.</p>
+                    <div class="meta">
+                        <span><i class="far fa-clock"></i> 75 min</span>
+                        <span><i class="fas fa-signal"></i> Beginner</span>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="icon"><i class="fas fa-fire"></i></div>
+                    <h3>Power Yoga</h3>
+                    <p>Intense, sweat-inducing practice for those who love a challenge. Build mental grit.</p>
+                    <div class="meta">
+                        <span><i class="far fa-clock"></i> 50 min</span>
+                        <span><i class="fas fa-signal"></i> Intermediate</span>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Yin &amp; Meditation</h3>
+                    <p>Long-held passive postures paired with guided meditation for deep stillness.</p>
+                    <div class="meta">
+                        <span><i class="far fa-clock"></i> 60 min</span>
+                        <span><i class="fas fa-signal"></i> All levels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-image">
+                <img
+                src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=600&h=480&fit=crop&crop=center&auto=format"
+                alt="Yoga studio"
+                loading="lazy"
+                />
+                <div class="experience-badge">
+                    <strong>12+</strong>
+                    <span>Years of wisdom</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-tag">✦ our story</span>
+                <h2 class="section-title">More Than a Studio — <em>A Sanctuary</em></h2>
+                <p>
+                    Yōga was born from a simple belief: that every person deserves a space
+                    to reconnect with themselves. Our studio is a haven of peace, where
+                    natural light, warm wood, and gentle aromas invite you to leave the
+                    outside world behind.
+                </p>
+                <p>
+                    We offer a holistic approach that weaves together asana, breathwork,
+                    and mindfulness — honoring ancient traditions while embracing modern
+                    wellbeing.
+                </p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Certified instructors</li>
+                    <li><i class="fas fa-check-circle"></i> Small class sizes</li>
+                    <li><i class="fas fa-check-circle"></i> Eco-friendly studio</li>
+                    <li><i class="fas fa-check-circle"></i> Community events</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INSTRUCTORS ===== -->
+    <section class="instructors" id="instructors">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">✦ guides</span>
+                <h2 class="section-title">Meet Our <em>Teachers</em></h2>
+                <p class="section-desc">
+                    Passionate, experienced, and deeply committed to your journey.
+                </p>
+            </div>
+            <div class="instructors-grid">
+                <div class="instructor-card">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=140&h=140&fit=crop&crop=center&auto=format" alt="Instructor" loading="lazy">
+                    </div>
+                    <h4>Amara Singh</h4>
+                    <div class="role">Vinyasa &amp; Power</div>
+                    <p class="bio">10+ years teaching, energy healer, and wellness coach.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=140&h=140&fit=crop&crop=center&auto=format" alt="Instructor" loading="lazy">
+                    </div>
+                    <h4>James Chen</h4>
+                    <div class="role">Restorative &amp; Yin</div>
+                    <p class="bio">Mindfulness expert, sound therapy practitioner.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1604426633861-11b2faead63c?w=140&h=140&fit=crop&crop=center&auto=format" alt="Instructor" loading="lazy">
+                    </div>
+                    <h4>Priya Kapoor</h4>
+                    <div class="role">Meditation &amp; Hatha</div>
+                    <p class="bio">Author of 'The Still Mind', 15 years of practice.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=140&h=140&fit=crop&crop=center&auto=format" alt="Instructor" loading="lazy">
+                    </div>
+                    <h4>Liam O'Brien</h4>
+                    <div class="role">Power &amp; Core</div>
+                    <p class="bio">Former athlete, functional movement specialist.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">✦ voices</span>
+                <h2 class="section-title">What Our <em>Community</em> Says</h2>
+                <p class="section-desc">
+                    Real stories from real people who found their balance with us.
+                </p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>
+                        “Yōga completely transformed my relationship with my body. I've never felt more grounded and alive.”
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&h=48&fit=crop&crop=center&auto=format" alt="Sarah" loading="lazy">
+                        <div>
+                            <div class="name">Sarah Mitchell</div>
+                            <div class="title">Member since 2023</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>
+                        “The instructors are world-class. Every class feels like a personalized journey, not just a workout.”
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=center&auto=format" alt="David" loading="lazy">
+                        <div>
+                            <div class="name">David Park</div>
+                            <div class="title">Member since 2024</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>
+                        “I came for the yoga and stayed for the community. This place is pure magic.”
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=48&h=48&fit=crop&crop=center&auto=format" alt="Emma" loading="lazy">
+                        <div>
+                            <div class="name">Emma Rivera</div>
+                            <div class="title">Member since 2022</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="content">
+                    <span class="section-tag">✦ stay connected</span>
+                    <h2>Join the <em>Yōga</em> Circle</h2>
+                    <p>Receive weekly wisdom, class updates, and special offers.</p>
+                </div>
+                <form class="form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required />
+                    <button type="submit"><i class="fas fa-paper-plane" style="margin-right:8px;"></i> Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="brand">
+                <h3><i class="fas fa-spa" style="color:var(--gold);margin-right:6px;"></i> Yō<span>ga</span></h3>
+                <p>Find your balance. Nourish your soul. Join a community that rises together.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#classes">Classes</a></li>
+                    <li><a href="#instructors">Instructors</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Visit Us</h4>
+                <ul>
+                    <li><i class="fas fa-map-pin" style="color:var(--gold);margin-right:8px;"></i> 12 Serenity Lane, CA</li>
+                    <li><i class="fas fa-phone" style="color:var(--gold);margin-right:8px;"></i> +1 (800) 555-YOGA</li>
+                    <li><i class="fas fa-envelope" style="color:var(--gold);margin-right:8px;"></i> hello@yoga.studio</li>
+                </ul>
+            </div>
+        </div>
+        <div class="bottom container">
+            &copy; 2026 Yōga. Crafted with intention &amp; <i class="fas fa-heart" style="color:var(--gold);"></i>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ----- Navbar scroll effect -----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ----- Hamburger toggle -----
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ----- Active link highlight on scroll -----
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksA = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksA.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+        window.addEventListener('load', updateActiveLink);
+
+        // ----- Newsletter form (simple demo) -----
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = newsletterForm.querySelector('input[type="email"]');
+            if (input.value.trim()) {
+                alert(`✨ Thank you, ${input.value}! You're now part of the Yōga circle.`);
+                input.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // ----- Smooth reveal on scroll (optional enhancement) -----
+        // (using Intersection Observer for subtle fade-up)
+        const cards = document.querySelectorAll('.class-card, .instructor-card, .testimonial-card, .about-image, .about-content');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.12 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(card);
+        });
+
+        // Also observe section titles
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.style.opacity = '0';
+            header.style.transform = 'translateY(20px)';
+            header.style.transition = 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s';
+            observer.observe(header);
+        });
+
+        // Add a tiny delay so hero doesn't fade (it's already visible)
+        document.querySelector('.hero').style.opacity = '1';
+        document.querySelector('.hero').style.transform = 'translateY(0)';
+    </script>
+
+</body>
+</html>
